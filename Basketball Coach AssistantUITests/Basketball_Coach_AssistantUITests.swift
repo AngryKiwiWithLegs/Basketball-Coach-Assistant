@@ -102,8 +102,8 @@ final class Basketball_Coach_AssistantUITests: XCTestCase {
         shot("settings-en-dark")
         tap("legend")
         shot("legend-dark")
-        // On iPad the list behind the sheet has a navigation bar too.
-        app.navigationBars.buttons["Settings"].firstMatch.tap()
+        // The list behind the sheet has a navigation bar with a Settings button too.
+        app.navigationBars["Reading the Court"].buttons.firstMatch.tap()
         tap("about")
         XCTAssertTrue(element("version").waitForExistence(timeout: 5))
         shot("about-dark")
@@ -113,7 +113,7 @@ final class Basketball_Coach_AssistantUITests: XCTestCase {
 
     private func launch(language: String, dark: Bool) {
         app = XCUIApplication()
-        app.launchArguments = ["-resetPlays", "-AppleLanguages", "(\(language))"]
+        app.launchArguments = ["-resetPlays", "-AppleLanguages", "(\(language))", "-units", "metres"]
         if dark { app.launchArguments += ["-appearance", "dark"] }
         app.launch()
     }
