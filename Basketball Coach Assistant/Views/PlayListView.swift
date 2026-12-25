@@ -14,6 +14,7 @@ extension Play {
 struct PlayListView: View {
     @Environment(PlayStore.self) private var store
     @Environment(\.locale) private var locale
+    @Environment(\.horizontalSizeClass) private var width
     @State private var path: [UUID] = []
     @State private var showsSettings = false
     @State private var renaming: Play?
@@ -24,7 +25,7 @@ struct PlayListView: View {
         @Bindable var store = store
         NavigationStack(path: $path) {
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 158, maximum: 260), spacing: 16, alignment: .top)], spacing: 22) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: width == .regular ? 230 : 158), spacing: 16, alignment: .top)], spacing: 22) {
                     ForEach(store.recentFirst) { play in
                         card(play)
                     }

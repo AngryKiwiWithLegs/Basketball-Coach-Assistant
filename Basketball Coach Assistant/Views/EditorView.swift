@@ -21,14 +21,14 @@ struct EditorView: View {
                 // The court takes the full height unless that leaves too little for the controls.
                 let courtWidth = min(size.height * CourtScale.aspectRatio, size.width - 330)
                 HStack(alignment: .top, spacing: 20) {
-                    court.frame(width: courtWidth)
+                    court.frame(width: courtWidth, height: courtWidth / CourtScale.aspectRatio)
                     controls.frame(maxWidth: 520)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                let courtWidth = min(size.width, (size.height - 300) * CourtScale.aspectRatio)
+                let courtWidth = min(size.width, (size.height - 310) * CourtScale.aspectRatio)
                 VStack(spacing: 14) {
-                    court.frame(width: courtWidth)
+                    court.frame(width: courtWidth, height: courtWidth / CourtScale.aspectRatio)
                     controls.frame(maxWidth: 640)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

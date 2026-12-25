@@ -113,6 +113,8 @@ struct CourtDrawing: View {
 
     private func arc(_ center: Spot, _ radius: Double, _ from: Double, _ to: Double, _ scale: CourtScale) -> Path {
         var path = Path()
+        // Without this the arc is joined to whatever was drawn before it.
+        path.move(to: scale.point(Spot(center.x + cos(from * .pi / 180) * radius, center.y + sin(from * .pi / 180) * radius)))
         path.addArc(center: scale.point(center), radius: scale.length(radius),
                     startAngle: .degrees(from), endAngle: .degrees(to), clockwise: false)
         return path
