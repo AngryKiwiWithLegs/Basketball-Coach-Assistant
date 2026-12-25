@@ -209,7 +209,7 @@ extension CourtDrawing.Line {
             }
             path.addLine(to: scale.point(spot))
         }
-        let dash = style == .pass ? [scale.length(0.32), scale.length(0.24)] : []
+        let dash: [CGFloat] = style == .pass ? [scale.length(0.32), scale.length(0.24)] : []
         context.stroke(path, with: .color(color),
                        style: StrokeStyle(lineWidth: width, lineCap: dash.isEmpty ? .round : .butt, lineJoin: .round, dash: dash))
 
