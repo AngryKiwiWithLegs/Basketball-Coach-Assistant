@@ -15,7 +15,11 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    LabeledContent(locale.text("Language")) { LanguageSwitch(language: $language) }
+                    Picker(locale.text("Language"), selection: $language) {
+                        Text(verbatim: "中文").tag(AppLanguage.chinese)
+                        Text(verbatim: "English").tag(AppLanguage.english)
+                    }
+                    .accessibilityIdentifier("language")
                 }
 
                 Section {
@@ -87,35 +91,6 @@ struct SettingsView: View {
                 Text(verbatim: locale.text("This can't be undone."))
             }
         }
-    }
-}
-
-/// A capsule with one language on each side, like a switch: the chosen side is lit, the other dim.
-private struct LanguageSwitch: View {
-    @Binding var language: AppLanguage
-
-    var body: some View {
-        HStack(spacing: 0) {
-            side(.chinese, "中文")
-            side(.english, "English")
-        }
-        .background(Color(.tertiarySystemFill), in: .capsule)
-        .animation(.snappy(duration: 0.2), value: language)
-    }
-
-    private func side(_ choice: AppLanguage, _ title: String) -> some View {
-        let isOn = language == choice
-        return Button { language = choice } label: {
-            Text(verbatim: title)
-                .font(.subheadline.weight(isOn ? .semibold : .regular))
-                .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
-                .frame(width: 76, height: 34)
-                .background(isOn ? Color("Offense") : .clear, in: .capsule)
-                .contentShape(.capsule)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isOn ? .isSelected : [])
-        .accessibilityIdentifier("language-\(choice.rawValue)")
     }
 }
 
