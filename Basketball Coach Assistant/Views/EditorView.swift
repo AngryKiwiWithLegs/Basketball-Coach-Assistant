@@ -26,7 +26,8 @@ struct EditorView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                let courtWidth = min(size.width, (size.height - 310) * CourtScale.aspectRatio)
+                let controlsHeight: Double = size.height > 1000 ? 390 : 310
+                let courtWidth = min(size.width, (size.height - controlsHeight) * CourtScale.aspectRatio)
                 VStack(spacing: 14) {
                     court.frame(width: courtWidth, height: courtWidth / CourtScale.aspectRatio)
                     controls.frame(maxWidth: 640)

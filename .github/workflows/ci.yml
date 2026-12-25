@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # TEMP screenshots
+  contents: read
 
 jobs:
   test:
@@ -43,23 +43,3 @@ jobs:
       - name: Point out what failed
         if: failure()
         run: grep -E "error:|✘" build.log | sort -u | head -20 | sed 's/^/::error::/'
-      - name: TEMP screenshots
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          xcrun xcresulttool export attachments --path result.xcresult --output-path shots
-          python3 - <<'PY'
-          import json, os, shutil
-          os.makedirs("out", exist_ok=True)
-          for test in json.load(open("shots/manifest.json")):
-              for a in test["attachments"]:
-                  name = a["suggestedHumanReadableName"].split("_")[0]
-                  if a["exportedFileName"].endswith((".png", ".jpeg", ".heic")):
-                      shutil.copy("shots/" + a["exportedFileName"], "out/" + name + ".png")
-          PY
-          sips -Z 1400 -s format jpeg -s formatOptions 75 out/*.png --out out >/dev/null; rm out/*.png
-          tar czf out.tgz out; base64 -i out.tgz | tr -d '\n' > out.b64
-          printf '{"encoding":"base64","content":"%s"}' "$(cat out.b64)" > blob.json
-          sha=$(gh api repos/$GITHUB_REPOSITORY/git/blobs --input blob.json --jq .sha)
-          echo "::notice::shots ${{ matrix.device }} $sha"
