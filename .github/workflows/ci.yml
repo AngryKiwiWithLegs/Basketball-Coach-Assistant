@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.device }})
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build, unit tests and UI tests
+        run: |
+          set -o pipefail
+          DEST_ID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          version = lambda key: [int(n) for n in key.split("iOS-")[1].split("-")]
+          runtimes = sorted((k for k in devices if "iOS-" in k and devices[k]), key=version, reverse=True)
+          print(next(d["udid"] for k in runtimes for d in devices[k] if d["name"].startswith(sys.argv[1])))' "${{ matrix.device }}")
+          xcrun simctl list devices | grep "$DEST_ID"
+          xcodebuild test \
+            -project "Basketball Coach Assistant.xcodeproj" \
+            -scheme "Basketball Coach Assistant" \
+            -destination "id=$DEST_ID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath result.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tee build.log
+      - name: Point out what failed
+        if: failure()
+        run: grep -E "error:|✘" build.log | sort -u | head -20 | sed 's/^/::error::/'
