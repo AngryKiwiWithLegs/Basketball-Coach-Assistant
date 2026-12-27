@@ -1,0 +1,17 @@
+name: Something is wrong · 有问题
+description: A wrong time or distance, a crash or something that doesn't work · 时间或距离不对、闪退或功能失灵
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · 发生了什么？
+      description: For a wrong rehearsal, describe the play and what you expected. A screenshot helps. · 彩排结果不对的话，请描述这个战术和你认为正确的结果，最好附一张截图。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and device · App 版本和设备
+      description: The version is in Settings, under About. · 版本号在「设置」的「关于」里。
+      placeholder: 1.1, iPhone 16, iOS 18.2

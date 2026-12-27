@@ -1,0 +1,11 @@
+name: Suggest a feature · 建议功能
+description: Something that would help you prepare or explain a play · 能帮你准备或讲解战术的功能
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? · 你想要什么？
+      description: Describe the moment in practice or a game when you would use it. · 说说你会在训练或比赛的什么时候用到它。
+    validations:
+      required: true
